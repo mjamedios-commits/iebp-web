@@ -166,9 +166,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* Vida escolar */
 .acts__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-.act { border-top: 5px solid var(--c); padding-top: 18px; }
-.act h3 { font-size: 23px; margin-bottom: 8px; }
-.act p { color: var(--muted); font-size: 16.5px; }
+.act-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 26px 24px 24px;
+  background: #fff; border: 1px solid var(--linea); border-top: 6px solid var(--c); border-radius: var(--r-lg);
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+.act-card:hover { box-shadow: 0 16px 36px rgba(31,42,68,.12); }
+.act-card__ico { width: 64px; height: 64px; border-radius: 18px; background: var(--niebla); color: var(--c); display: grid; place-items: center; transition: transform .3s ease; }
+.act-card:hover .act-card__ico { transform: scale(1.06) rotate(-4deg); }
+.act-card h3 { font-size: 27px; }
+.act-card .level__more { margin-top: auto; }
+.act-hero__art { aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: var(--c); color: #fff; display: grid; place-items: center; box-shadow: 0 20px 44px rgba(31,42,68,.18);
+  background-image: repeating-linear-gradient(180deg, transparent 0 39px, rgba(255,255,255,.14) 39px 40px); }
+.act-page .lvl-cta { background: var(--c); }
 
 /* Sedes */
 .campuses { background: var(--bordo); color: #fff; }
@@ -309,7 +319,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .stack__card { width: 240px; height: 310px; margin-left: -120px; }
   .stack__card[data-pos="1"] { transform: translate(70px,16px) rotate(7deg) scale(.88); }
   .stack__card[data-pos="2"] { transform: translate(-70px,22px) rotate(-8deg) scale(.84); }
-  .levels__grid, .acts__grid, .campus-grid, .lvl-points { grid-template-columns: 1fr; }
+  .levels__grid, .campus-grid, .lvl-points { grid-template-columns: 1fr; }
+  .acts__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .act-card { padding: 20px 16px 18px; gap: 12px; }
+  .act-card h3 { font-size: 22px; }
+  .act-card__ico { width: 52px; height: 52px; }
   .platform__box { grid-template-columns: 1fr; padding: 32px 24px; gap: 24px; }
   .platform__cta, .platform__cta .btn { width: 100%; }
   .campus { padding: 24px; }
@@ -334,7 +348,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .reveal { opacity: 1; }
   .reveal.is-in { animation: none; }
   .faq[open] .faq__answer { animation: none; }
-  .stack__card, .level__img img, .float-btn { transition: none; }
+  .stack__card, .level__img img, .float-btn, .act-card__ico { transition: none; }
 }
   </style>
 </head>
@@ -368,9 +382,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <div class="hero__text">
         <p class="hero__kicker reveal-hero" data-t="portada_frase">Nivel Inicial, Primario y Secundario en San Martín</p>
         <h1 class="reveal-hero" data-t="portada_titulo">La escuela evangélica para todos</h1>
-        <p class="hero__lead reveal-hero" data-t="portada_texto">Damos a los estudiantes conocimientos, valores y habilidades para desarrollarse en un mundo que cambia.</p>
         <div class="hero__actions reveal-hero">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1r6dNRsX813Jo8AGI1YKi-qNoItqNtgz1yarbmQ9ZczVkAQ/viewform" target="_blank" rel="noopener" class="btn btn--solid" data-c-href="formulario_inscripcion" data-t="portada_boton">Inscripciones abiertas 2027-2028</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1r6dNRsX813Jo8AGI1YKi-qNoItqNtgz1yarbmQ9ZczVkAQ/viewform" target="_blank" rel="noopener" class="btn btn--solid" data-c-href="formulario_inscripcion" data-t="portada_boton">Inscripciones abiertas 2027</a>
           <a href="#programs" class="btn btn--line">Conocer los niveles</a>
         </div>
       </div>
@@ -469,10 +482,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <p data-t="actividades_texto">Lo que los chicos viven más allá del aula.</p>
       </div>
       <div class="acts__grid" id="actsGrid">
-        <article class="act" style="--c:#3F8A4A"><h3>Deportes</h3><p>Vóley y más: trabajamos el esfuerzo, el juego en equipo y la vida sana.</p></article>
-        <article class="act" style="--c:#7A1022"><h3>Artes escénicas</h3><p>Teatro, música y danza para que los chicos se expresen y pierdan la timidez.</p></article>
-        <article class="act" style="--c:#C98A3E"><h3>Artes visuales</h3><p>Dibujo, pintura y manualidades que despiertan la creatividad de cada alumno.</p></article>
-        <article class="act" style="--c:#1F2A44"><h3>Habilidades para la vida</h3><p>Valores, hábitos y herramientas para resolver situaciones del día a día.</p></article>
+        <a class="act-card" href="#actividad-cocina" style="--c:#C98A3E"><span class="act-card__ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.9A4 4 0 0 1 7.3 6a5 5 0 0 1 9.4 0A4 4 0 0 1 18 13.9V20H6z"/><path d="M6 17h12"/></svg></span><h3>Cocina</h3><span class="level__more">Conocer más</span></a>
+        <a class="act-card" href="#actividad-informatica" style="--c:#2F5D9E"><span class="act-card__ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><h3>Informática</h3><span class="level__more">Conocer más</span></a>
+        <a class="act-card" href="#actividad-deportes" style="--c:#3F8A4A"><span class="act-card__ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><h3>Deportes</h3><span class="level__more">Conocer más</span></a>
+        <a class="act-card" href="#actividad-danza" style="--c:#7A1022"><span class="act-card__ico"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><h3>Danza</h3><span class="level__more">Conocer más</span></a>
       </div>
     </div>
   </section>
@@ -625,7 +638,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       </div>
       <div class="wrap section">
         <div class="faq-list">
-          <details class="faq"><summary>¿Cómo inscribo a mi hijo?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>Las inscripciones 2027-2028 están abiertas. Completá el <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1r6dNRsX813Jo8AGI1YKi-qNoItqNtgz1yarbmQ9ZczVkAQ/viewform" target="_blank" rel="noopener">formulario de inscripción</a>. Si tenés dudas durante el proceso, escribinos por WhatsApp al <a href="https://wa.me/5491156930317" target="_blank" rel="noopener">11 5693-0317</a>.</p></div></details>
+          <details class="faq"><summary>¿Cómo inscribo a mi hijo?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>Las inscripciones 2027 están abiertas. Completá el <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1r6dNRsX813Jo8AGI1YKi-qNoItqNtgz1yarbmQ9ZczVkAQ/viewform" target="_blank" rel="noopener">formulario de inscripción</a>. Si tenés dudas durante el proceso, escribinos por WhatsApp al <a href="https://wa.me/5491156930317" target="_blank" rel="noopener">11 5693-0317</a>.</p></div></details>
           <details class="faq"><summary>¿Qué niveles tiene el instituto?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>Tenemos <a href="#nivel-inicial">Nivel Inicial</a>, <a href="#nivel-primario">Nivel Primario</a> y <a href="#nivel-secundario">Nivel Secundario</a>. En la página de cada nivel vas a encontrar qué trabajamos con los chicos.</p></div></details>
           <details class="faq"><summary>¿Dónde queda cada nivel?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>El Nivel Primario está en Belgrano 3747 y el Nivel Secundario en Alsina 1855, los dos en Ciudad del Libertador General San Martín. En <a href="#sedes" class="lvl-to">Ubicación</a> tenés el mapa y cómo llegar en transporte público.</p></div></details>
           <details class="faq"><summary>¿Dónde consulto vacantes, horarios y costos?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>Escribinos por WhatsApp al <a href="https://wa.me/5491156930317" target="_blank" rel="noopener">11 5693-0317</a>, llamanos al 011 4738-0809 o mandanos un correo a escuelacristianadesanmartin@gmail.com y te pasamos la información.</p></div></details>
@@ -637,6 +650,86 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           <p>¿No encontraste lo que buscabas?</p>
           <a href="https://wa.me/5491156930317" target="_blank" rel="noopener" class="btn btn--solid" data-c-href="whatsapp">Escribinos por WhatsApp</a>
         </div>
+      </div>
+    </section>
+    <section class="level-page act-page" id="actividad-cocina" style="--c:#C98A3E">
+      <div class="lvl-hero">
+        <div class="wrap">
+          <div>
+            <a href="#" class="lvl-back lvl-home">‹ Volver al inicio</a>
+            <span class="tag">Vida escolar</span>
+            <h1>Cocina</h1>
+            <p>Los chicos aprenden a preparar recetas simples, a trabajar en equipo en la cocina y a cuidar la higiene y la buena alimentación.</p>
+          </div>
+          <div class="act-hero__art"><svg viewBox="0 0 24 24" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.9A4 4 0 0 1 7.3 6a5 5 0 0 1 9.4 0A4 4 0 0 1 18 13.9V20H6z"/><path d="M6 17h12"/></svg></div>
+        </div>
+      </div>
+      <div class="wrap section">
+        <div class="lvl-cta">
+          <div><h3>¿Querés saber más sobre Cocina?</h3><p>Escribinos por WhatsApp y te contamos días y horarios.</p></div>
+          <a href="https://wa.me/5491156930317" target="_blank" rel="noopener" class="btn btn--white" data-c-href="whatsapp">Escribinos por WhatsApp</a>
+        </div>
+        <div class="lvl-nav"><span></span><a href="#actividad-informatica">Informática ›</a></div>
+      </div>
+    </section>
+    <section class="level-page act-page" id="actividad-informatica" style="--c:#2F5D9E">
+      <div class="lvl-hero">
+        <div class="wrap">
+          <div>
+            <a href="#" class="lvl-back lvl-home">‹ Volver al inicio</a>
+            <span class="tag">Vida escolar</span>
+            <h1>Informática</h1>
+            <p>Los alumnos aprenden a usar la computadora y sus programas con responsabilidad, y a aprovechar la tecnología para estudiar y crear.</p>
+          </div>
+          <div class="act-hero__art"><svg viewBox="0 0 24 24" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></div>
+        </div>
+      </div>
+      <div class="wrap section">
+        <div class="lvl-cta">
+          <div><h3>¿Querés saber más sobre Informática?</h3><p>Escribinos por WhatsApp y te contamos días y horarios.</p></div>
+          <a href="https://wa.me/5491156930317" target="_blank" rel="noopener" class="btn btn--white" data-c-href="whatsapp">Escribinos por WhatsApp</a>
+        </div>
+        <div class="lvl-nav"><a href="#actividad-cocina">‹ Cocina</a><a href="#actividad-deportes">Deportes ›</a></div>
+      </div>
+    </section>
+    <section class="level-page act-page" id="actividad-deportes" style="--c:#3F8A4A">
+      <div class="lvl-hero">
+        <div class="wrap">
+          <div>
+            <a href="#" class="lvl-back lvl-home">‹ Volver al inicio</a>
+            <span class="tag">Vida escolar</span>
+            <h1>Deportes</h1>
+            <p>Vóley y más: trabajamos el esfuerzo, el juego en equipo y la vida sana.</p>
+          </div>
+          <div class="act-hero__art"><svg viewBox="0 0 24 24" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+        </div>
+      </div>
+      <div class="wrap section">
+        <div class="lvl-cta">
+          <div><h3>¿Querés saber más sobre Deportes?</h3><p>Escribinos por WhatsApp y te contamos días y horarios.</p></div>
+          <a href="https://wa.me/5491156930317" target="_blank" rel="noopener" class="btn btn--white" data-c-href="whatsapp">Escribinos por WhatsApp</a>
+        </div>
+        <div class="lvl-nav"><a href="#actividad-informatica">‹ Informática</a><a href="#actividad-danza">Danza ›</a></div>
+      </div>
+    </section>
+    <section class="level-page act-page" id="actividad-danza" style="--c:#7A1022">
+      <div class="lvl-hero">
+        <div class="wrap">
+          <div>
+            <a href="#" class="lvl-back lvl-home">‹ Volver al inicio</a>
+            <span class="tag">Vida escolar</span>
+            <h1>Danza</h1>
+            <p>Ritmo, expresión y movimiento para que los chicos ganen confianza y disfruten de bailar juntos.</p>
+          </div>
+          <div class="act-hero__art"><svg viewBox="0 0 24 24" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+        </div>
+      </div>
+      <div class="wrap section">
+        <div class="lvl-cta">
+          <div><h3>¿Querés saber más sobre Danza?</h3><p>Escribinos por WhatsApp y te contamos días y horarios.</p></div>
+          <a href="https://wa.me/5491156930317" target="_blank" rel="noopener" class="btn btn--white" data-c-href="whatsapp">Escribinos por WhatsApp</a>
+        </div>
+        <div class="lvl-nav"><a href="#actividad-deportes">‹ Deportes</a><span></span></div>
       </div>
     </section>
   </div>
@@ -866,13 +959,22 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       }).join("");
     }
 
-    if (d.Actividades && d.Actividades.length) {
-      var acts = document.getElementById("actsGrid");
-      if (acts) acts.innerHTML = d.Actividades.filter(function(r){ return r.Actividad; }).map(function(r){
-        var col = /^#[0-9a-f]{3,8}$/i.test(r["Color de la línea"] || "") ? r["Color de la línea"] : "#7A1022";
-        return '<article class="act" style="--c:' + col + '"><h3>' + esc(r.Actividad) + "</h3><p>" + esc(r["Descripción"] || "") + "</p></article>";
-      }).join("");
-    }
+    (d.Actividades || []).forEach(function(r){
+      var id = r.Clave; if (!id) return;
+      var col = /^#[0-9a-f]{3,8}$/i.test(r["Color"] || "") ? r["Color"] : "";
+      var card = document.querySelector('a.act-card[href="#' + id + '"]');
+      var page = document.getElementById(id);
+      if (card) { setText(card.querySelector("h3"), r.Actividad); if (col) card.style.setProperty("--c", col); }
+      if (page && page.classList.contains("act-page")) {
+        setText(page.querySelector(".lvl-hero h1"), r.Actividad);
+        setText(page.querySelector(".lvl-hero h1 + p"), r["Descripción"]);
+        if (r.Actividad) setText(page.querySelector(".lvl-cta h3"), "¿Querés saber más sobre " + r.Actividad + "?");
+        if (col) page.style.setProperty("--c", col);
+      }
+      if (r.Actividad) document.querySelectorAll('.lvl-nav a[href="#' + id + '"]').forEach(function(a){
+        a.textContent = a.textContent.indexOf("‹") === 0 ? "‹ " + r.Actividad : r.Actividad + " ›";
+      });
+    });
   });
 })();
 
@@ -886,7 +988,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     ".about__intro", ".vm",
     "#programs .section__head", ".level",
     ".platform__box",
-    "#activities .section__head", ".act",
+    "#activities .section__head", ".act-card",
     "#sedes .section__head", ".campus", ".campus-contact",
     ".help__box", ".faq-page .section__head", ".faq", ".faq-more",
     ".footer__grid > div",

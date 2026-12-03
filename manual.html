@@ -242,7 +242,7 @@ footer a { color: #fff; }
             <tbody>
               <tr><td class="key">portada_frase</td><td>Nivel Inicial, Primario y Secundario en San Martín</td></tr>
               <tr><td class="key">portada_titulo</td><td class="cell"><label class="visually-hidden" for="demoInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Texto de portada_titulo</label><input id="demoInput" value="La escuela evangélica para todos" maxlength="70"></td></tr>
-              <tr><td class="key">portada_boton</td><td>Inscripciones abiertas 2027-2028</td></tr>
+              <tr><td class="key">portada_boton</td><td>Inscripciones abiertas 2027</td></tr>
             </tbody>
           </table>
           <div class="sheet__tabs" aria-hidden="true"><span>Cómo usar</span><span class="on">Textos</span><span>Contacto</span><span>Preguntas</span><span>Niveles</span></div>
@@ -260,8 +260,7 @@ footer a { color: #fff; }
           <div class="mini">
             <p class="mini__kicker">Nivel Inicial, Primario y Secundario en San Martín</p>
             <p class="mini__title" id="demoTitle">La escuela evangélica para todos</p>
-            <p class="mini__text">Damos a los estudiantes conocimientos, valores y habilidades para desarrollarse en un mundo que cambia.</p>
-            <span class="mini__btn">Inscripciones abiertas 2027-2028</span>
+            <span class="mini__btn">Inscripciones abiertas 2027</span>
             <span class="mini__stale" id="demoStale" role="status">Hay un cambio: recargá para verlo</span>
           </div>
         </div>
@@ -403,11 +402,13 @@ footer a { color: #fff; }
     <div class="panel" role="tabpanel" id="p-actividades" aria-labelledby="t-actividades" hidden>
       <div>
         <h3>Actividades</h3>
-        <p class="panel__for">Las tarjetas de la sección Vida escolar.</p>
+        <p class="panel__for">Las tarjetas de Vida escolar y la página de cada actividad.</p>
         <ul>
-          <li>Una fila por actividad: nombre, descripción y color de la línea de arriba.</li>
-          <li>Se pueden agregar o quitar filas.</li>
-          <li>El color va en código, por ejemplo <code>#3F8A4A</code>. Si está mal escrito, la línea sale bordó.</li>
+          <li>Hay cuatro actividades: Cocina, Informática, Deportes y Danza. Cada tarjeta abre su propia página.</li>
+          <li><strong>Actividad:</strong> el nombre que se ve en la tarjeta y en su página.</li>
+          <li><strong>Descripción:</strong> el texto de la página de la actividad. En la tarjeta no se muestra.</li>
+          <li><strong>Color:</strong> en código, por ejemplo <code>#3F8A4A</code>. Pinta la tarjeta y la página. Si está mal escrito, queda el color anterior.</li>
+          <li>Las actividades son fijas: se cambian sus textos, pero no se agregan ni se quitan desde la planilla.</li>
         </ul>
       </div>
       <div>
@@ -415,9 +416,10 @@ footer a { color: #fff; }
         <div class="sheet"><table>
           <thead><tr><th>Actividad</th><th>Color</th></tr></thead>
           <tbody>
+            <tr><td>Cocina</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#C98A3E;vertical-align:-1px;margin-right:6px"></span>#C98A3E</td></tr>
+            <tr><td>Informática</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#2F5D9E;vertical-align:-1px;margin-right:6px"></span>#2F5D9E</td></tr>
             <tr><td>Deportes</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#3F8A4A;vertical-align:-1px;margin-right:6px"></span>#3F8A4A</td></tr>
-            <tr><td>Artes escénicas</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#7A1022;vertical-align:-1px;margin-right:6px"></span>#7A1022</td></tr>
-            <tr><td>Artes visuales</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#C98A3E;vertical-align:-1px;margin-right:6px"></span>#C98A3E</td></tr>
+            <tr><td>Danza</td><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#7A1022;vertical-align:-1px;margin-right:6px"></span>#7A1022</td></tr>
           </tbody>
         </table></div>
       </div>
@@ -500,7 +502,7 @@ footer a { color: #fff; }
       <details class="faq"><summary>Una parte de la web volvió a un texto viejo<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>Seguramente se cambió el nombre de una pestaña, un título de la fila 1 o una Clave. Volvelo a poner como estaba; si no te acordás, buscalo en el historial de versiones.</p></div></details>
       <details class="faq"><summary>El botón de WhatsApp abre un número equivocado<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>En la pestaña Contacto, el número va sin el 0 y sin el 15. Por ejemplo: <code>11 5693-0317</code>.</p></div></details>
       <details class="faq"><summary>Un link dentro de una respuesta no funciona<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>Armalo de nuevo con el <a href="#armador">armador de links</a> y pegalo en la planilla. El texto va entre corchetes y el link entre paréntesis, pegados.</p></div></details>
-      <details class="faq"><summary>Una actividad salió con la línea bordó<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>El color está mal escrito. Tiene que empezar con # y tener seis letras o números, por ejemplo <code>#3F8A4A</code>.</p></div></details>
+      <details class="faq"><summary>El color de una actividad no cambió<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>El color está mal escrito y la web dejó el anterior. Tiene que empezar con # y tener seis letras o números, por ejemplo <code>#3F8A4A</code>.</p></div></details>
       <details class="faq"><summary>No puedo editar la planilla<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="faq__answer"><p>Con el link cualquiera puede verla, pero para editarla hay que entrar con la cuenta de Google de MJA Medios o con una cuenta que tenga permiso de editor. Pedí el permiso a quien administra la planilla.</p></div></details>
     </div>
   </div>
